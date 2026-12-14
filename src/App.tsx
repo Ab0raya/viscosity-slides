@@ -2,974 +2,693 @@ import Deck from './deck/Deck';
 import Slide from './deck/Slide';
 import Build from './deck/Build';
 import Reveal from './deck/Reveal';
-import Bento from './components/Bento';
-import Split from './components/Split';
-import CountUp from './components/CountUp';
-import TiltCard from './components/TiltCard';
-import Marquee from './components/Marquee';
-import VisualDashboard from './components/VisualDashboard';
-import StatGrid from './components/StatGrid';
-import Accordion from './components/Accordion';
-import Comparison from './components/Comparison';
-import Tabs from './components/Tabs';
-import Timeline from './components/Timeline';
-import CodeWindow from './components/CodeWindow';
-import BrowserFrame from './components/BrowserFrame';
-import SpotlightCard from './components/SpotlightCard';
-import { BarChart, LineChart, DonutChart } from './components/Charts';
-import Section from './components/Section';
-import Quote from './components/Quote';
-import Pricing from './components/Pricing';
-import Steps from './components/Steps';
-import Agenda from './components/Agenda';
-import Team from './components/Team';
 import Cover from './components/Cover';
-import BigNumber from './components/BigNumber';
-import Contrast from './components/Contrast';
-import Chat from './components/Chat';
+import Split from './components/Split';
+import Bento from './components/Bento';
+import Section from './components/Section';
+import Agenda from './components/Agenda';
+import Steps from './components/Steps';
 import Table from './components/Table';
-import Globe from './components/Globe';
+import Timeline from './components/Timeline';
+import Contrast from './components/Contrast';
+import ModelViewer from './components/ModelViewer';
+import {
+  VelocityGradient,
+  VelocityTimeChart,
+  FreeBodyDiagram,
+  StokesEquation,
+} from './components/LabFigures';
 
 /* ══════════════════════════════════════════════════════════════════════
-   ⚠️  THROWAWAY DEMO showing every component. DELETE these slides and AUTHOR
-   THE USER'S DECK. Each child of <Deck> is one slide. Add speaker notes with
-   notes="…" on any slide (shown in presenter mode — press P).
+   Measuring Fluid Viscosity via Stokes' Law
+   Fluid Mechanics Laboratory — dual-cylinder falling-sphere viscometer.
    ══════════════════════════════════════════════════════════════════════ */
-const panel = (extra = 0.22): React.CSSProperties => ({
-  position: 'absolute',
-  inset: 0,
-  background: `radial-gradient(120% 100% at 30% 20%, color-mix(in srgb, var(--primary) ${
-    extra * 100
-  }%, transparent), transparent 60%), var(--surface-2)`,
-});
-const card: React.CSSProperties = {
-  padding: 22,
-  borderRadius: 'var(--radius)',
-  background: 'var(--surface)',
-  border: '1px solid var(--hair)',
-};
 
 export default function App() {
   return (
     <Deck>
-      {/* Cover */}
+      {/* 01 — Cover */}
       <Cover
-        nav="Cover"
-        notes="Welcome — introduce yourself, then set up the problem. Hold a beat on this slide."
-        kicker="Bolt Slides · Component demo"
-        title={<span className="accent-text">Bolt Slides</span>}
-        subtitle="A responsive React deck engine. Delete this and build the real one."
-        foot="June 2026 · Component demo"
-      />
-
-      {/* Statement + click-build */}
-      <Slide
-        center
-        nav="Thesis"
-        notes="Pause before revealing the second line. The whole pitch hangs on this contrast."
-      >
-        <h2
-          className="headline"
-          style={{ fontSize: 'clamp(34px,5.5vw,68px)', marginInline: 'auto' }}
-        >
-          Dashboards are everywhere.{' '}
-          <span className="accent-text">Insight isn't.</span>
-        </h2>
-        <Build at={1}>
-          <p className="subhead" style={{ marginTop: 20 }}>
-            Bolt Slides turns raw events into answers — automatically.
-          </p>
-        </Build>
-      </Slide>
-
-      {/* Agenda */}
-      <Agenda
-        nav="Agenda"
-        notes="Thirty seconds max — just orient the room, then move."
-        kicker="Agenda"
-        title="What we'll cover."
-        items={[
-          'The problem',
-          'How Bolt Slides works',
-          'Proof it compounds',
-          { title: 'Pricing & the ask', hint: '5 min' },
-        ]}
-      />
-
-      {/* Contrast — the problem */}
-      <Contrast
-        nav="The problem"
-        notes="Let the left panel sting for a second before you talk to the right one."
-        kicker="The shift"
-        title="Stop digging. Start asking."
-        left={{
-          label: 'Before',
-          title: 'Dashboard sprawl',
-          points: [
-            'Forty dashboards, zero answers',
-            'Analysts as human query engines',
-            'Insights arrive a week late',
-          ],
-        }}
-        right={{
-          label: 'With Bolt Slides',
-          title: 'Answers on tap',
-          points: [
-            'Ask in plain English',
-            'Sub-second, source-linked answers',
-            'Alerts before the dashboard knows',
-          ],
-        }}
-      />
-
-      {/* Split feature */}
-      <Split
-        nav="Realtime"
-        notes="Emphasize sub-second latency. Point at the live chart while you talk."
-        kicker="Realtime"
+        nav="Title"
+        notes="Open with the apparatus on the bench if possible. Name the method — falling sphere, terminal velocity — and say the deck ends with a live demo."
+        kicker="Fluid Mechanics Laboratory"
         title={
           <>
-            Everything, <span className="accent-text">as it happens.</span>
+            Measuring fluid <span className="accent-text">viscosity</span>
+            <br />
+            via Stokes’ law
           </>
         }
-        body="Live metrics with sub-second latency — no pipelines to babysit."
-        media={
-          <>
-            <div style={panel(0.22)} />
-            <div
-              style={{
-                position: 'relative',
-                padding: 'clamp(14px,3vw,40px)',
-                width: '100%',
-                display: 'flex',
-                justifyContent: 'center',
-              }}
-            >
-              <TiltCard>
-                <VisualDashboard />
-              </TiltCard>
-            </div>
-          </>
-        }
+        subtitle="Experimental determination using a dual-cylinder falling-sphere viscometer."
+        image="/streamlines.svg"
+        foot="Dual-cylinder viscometer · terminal velocity · error analysis"
       />
 
-      {/* Bento */}
-      <Bento
-        nav="Platform"
-        notes="Don't read every tile — let them scan. Land on throughput and uptime."
-        kicker="One platform"
-        title="Everything in one place."
-        tiles={[
-          {
-            k: 'Throughput',
-            fig: <CountUp to={9.4} decimals={1} suffix="M" />,
-            body: 'events / min at peak.',
-            c: 5,
-            r: 2,
-            variant: 'glow',
-          },
-          {
-            k: 'Uptime',
-            fig: <CountUp to={99.99} decimals={2} suffix="%" />,
-            c: 4,
-          },
-          { k: 'Regions', fig: <CountUp to={28} />, c: 3, variant: 'accent' },
-          {
-            k: 'Connectors',
-            title: '120+ native',
-            body: 'Snowflake, Kafka, dbt…',
-            c: 4,
-          },
-          { k: 'Compliance', title: 'SOC 2 · HIPAA', c: 3 },
-        ]}
-      />
-
-      {/* Globe */}
-      <Globe
-        nav="Global"
-        notes="Spin it if you like — the markers are our actual regions. Land on the APAC number."
-        kicker="28 regions"
-        title={
-          <>
-            Everywhere your <span className="accent-text">data lives.</span>
-          </>
-        }
-        body="Ingest close to the source; answer from the nearest edge."
-        markers={[
-          {
-            location: [37.77, -122.41],
-            size: 0.08,
-            label: 'sfo1',
-            value: '221k evt/s',
-          },
-          { location: [40.71, -74.0], size: 0.08 },
-          {
-            location: [51.5, -0.12],
-            size: 0.07,
-            label: 'lhr1',
-            value: '188k evt/s',
-          },
-          { location: [52.52, 13.4], size: 0.05 },
-          {
-            location: [1.35, 103.82],
-            size: 0.07,
-            label: 'sin1',
-            value: '96k evt/s',
-          },
-          { location: [35.68, 139.69], size: 0.06 },
-          { location: [-33.87, 151.2], size: 0.05 },
-          { location: [-23.55, -46.63], size: 0.05 },
-        ]}
-        arcs={[
-          { from: [37.77, -122.41], to: [51.5, -0.12] },
-          { from: [51.5, -0.12], to: [1.35, 103.82] },
-          { from: [37.77, -122.41], to: [-23.55, -46.63] },
-        ]}
-        stats={[
-          { value: '48%', label: 'North America' },
-          { value: '31%', label: 'EMEA' },
-          { value: '21%', label: 'APAC + LATAM' },
-        ]}
-      />
-
-      {/* StatGrid — traction */}
-      <StatGrid
-        nav="Traction"
-        notes="These are the headline numbers investors remember. Say ARR is up 3× out loud."
-        kicker="Traction"
-        title="Numbers that compound."
-        stats={[
-          {
-            value: <CountUp to={4.2} decimals={1} prefix="$" suffix="M" />,
-            label: 'ARR',
-            caption: 'up 3× year over year',
-          },
-          {
-            value: <CountUp to={92} suffix="%" />,
-            label: 'Net retention',
-            caption: 'best in class',
-          },
-          {
-            value: <CountUp to={120} suffix="+" />,
-            label: 'Enterprise logos',
-            caption: 'across six industries',
-          },
-        ]}
-      />
-
-      {/* BigNumber */}
-      <BigNumber
-        nav="Big number"
-        notes="Let the number breathe. One sentence of context, then move."
-        kicker="Every day"
-        value={<CountUp to={2.4} decimals={1} suffix="B" />}
-        caption="events answered in under a second."
-        foot="Production traffic, trailing 30 days"
-      />
-
-      {/* Section divider */}
-      <Section
-        nav="Part two"
-        notes="Breathe. New chapter."
-        n={2}
-        kicker="Part two"
-        title={
-          <>
-            How it <span className="accent-text">works.</span>
-          </>
-        }
-      />
-
-      {/* Steps */}
-      <Steps
-        nav="How it works"
-        notes="Walk left to right. The point is that step three is where competitors stop."
-        kicker="How it works"
-        title="Three steps to live data."
-        items={[
-          {
-            title: 'Connect',
-            body: 'Point Bolt Slides at your warehouse or event stream. No schema to define.',
-          },
-          {
-            title: 'Model',
-            body: 'It learns your entities and builds the metric graph automatically.',
-          },
-          {
-            title: 'Act',
-            body: 'Ask questions in plain English; alerts fire before dashboards notice.',
-          },
-        ]}
-      />
-
-      {/* Chat */}
-      <Chat
-        nav="Ask anything"
-        notes="Click through the exchange one message at a time — pause after the answer lands."
-        kicker="Ask anything"
-        title="Plain English in. Answers out."
-        name="Bolt Slides"
-        messages={[
-          { from: 'user', text: 'Why did signups dip last week?' },
-          {
-            from: 'ai',
-            text: 'Signups fell 12% after Tuesday’s pricing-page change. The drop is entirely mobile — desktop is flat.',
-          },
-          { from: 'user', text: 'Roll it back for mobile only?' },
-          {
-            from: 'ai',
-            text: 'Done. I’ll alert you when the trend recovers — based on current traffic, roughly 6 hours.',
-          },
-        ]}
-      />
-
-      {/* Comparison */}
+      {/* Team — five portrait cards in one row; names/photos in public/team/ */}
       <Slide
-        nav="Comparison"
-        notes="Lead with realtime. If they push on price, point at the highlighted column."
+        nav="Team"
+        notes="Introduce each team member by name: Abdulrahman Adel, Abdulrahman Wael, Ali Abood, Mahmoud Hafez, and Mohamed Aburaya."
       >
         <Reveal>
-          <div
-            className="kicker"
-            style={{ marginBottom: 12, textAlign: 'center' }}
-          >
-            Why teams switch
-          </div>
-          <h2
-            className="headline"
-            style={{
-              textAlign: 'center',
-              marginInline: 'auto',
-              marginBottom: 'clamp(22px,4vh,38px)',
-            }}
-          >
-            The honest comparison.
-          </h2>
+          <h2 className="headline team-title">Meet the Team</h2>
         </Reveal>
-        <Reveal>
-          <div style={{ maxWidth: 820, marginInline: 'auto' }}>
-            <Comparison
-              cols={['', 'Bolt Slides', 'Legacy tools']}
-              highlight={0}
-              rows={[
-                { label: 'Realtime by default', values: [true, false] },
-                { label: 'Self-host option', values: [true, false] },
-                {
-                  label: 'Time to first insight',
-                  values: ['5 min', '2 weeks'],
-                },
-                { label: 'Starting price', values: ['$29', '$99'] },
-              ]}
-            />
-          </div>
-        </Reveal>
-      </Slide>
-
-      {/* Tabs */}
-      <Slide
-        nav="Use cases"
-        notes="Click through the tabs as you speak to each team. Stop on the one that fits the room."
-      >
-        <Reveal>
-          <div
-            className="kicker"
-            style={{ marginBottom: 12, textAlign: 'center' }}
-          >
-            One platform
-          </div>
-          <h2
-            className="headline"
-            style={{
-              textAlign: 'center',
-              marginInline: 'auto',
-              marginBottom: 'clamp(20px,3vh,30px)',
-            }}
-          >
-            Built for every team.
-          </h2>
-        </Reveal>
-        <Reveal
-          style={{ textAlign: 'center', maxWidth: 780, marginInline: 'auto' }}
-        >
-          <Tabs
-            tabs={[
-              {
-                label: 'Engineering',
-                content: (
-                  <p className="lead">
-                    Trace any request end-to-end, alert on anomalies, ship with
-                    confidence.
-                  </p>
-                ),
-              },
-              {
-                label: 'Data',
-                content: (
-                  <div style={{ height: 180 }}>
-                    <BarChart
-                      data={[
-                        { label: 'Mon', value: 38 },
-                        { label: 'Tue', value: 55 },
-                        { label: 'Wed', value: 47 },
-                        { label: 'Thu', value: 72 },
-                        { label: 'Fri', value: 90 },
-                      ]}
-                      height={180}
-                    />
-                  </div>
-                ),
-              },
-              {
-                label: 'Ops',
-                content: (
-                  <p className="lead">
-                    One source of truth for uptime, cost, and capacity — no
-                    spreadsheets.
-                  </p>
-                ),
-              },
-            ]}
-          />
-        </Reveal>
-      </Slide>
-
-      {/* Split + code */}
-      <Split
-        nav="Developer-first"
-        notes="Three lines, no schema. If there's an engineer in the room, this is the slide for them."
-        kicker="Developer-first"
-        title={
-          <>
-            Drop-in <span className="accent-text">simple.</span>
-          </>
-        }
-        body="Add it to your app in three lines. No SDK to learn, no schema to define."
-        media={
-          <>
-            <div style={panel(0.16)} />
-            <div style={{ position: 'relative', padding: 36, width: '100%' }}>
-              <CodeWindow
-                title="app.ts"
-                highlight={[3]}
-                code={`import { track } from '@bolt-slides/sdk'
-
-track('signup', {
-  plan: 'pro',
-  source: 'landing',
-})`}
-              />
-            </div>
-          </>
-        }
-      />
-
-      {/* Browser frame */}
-      <Slide
-        center
-        nav="Product"
-        notes="Demo the real thing if you can. Otherwise walk the screen top to bottom."
-      >
-        <Reveal>
-          <div className="kicker" style={{ marginBottom: 14 }}>
-            See it live
-          </div>
-          <h2
-            className="headline"
-            style={{
-              fontSize: 'clamp(30px,4.4vw,52px)',
-              marginInline: 'auto',
-              marginBottom: 'clamp(18px,3vh,28px)',
-            }}
-          >
-            Your data, one screen.
-          </h2>
-        </Reveal>
-        <Reveal>
-          <div style={{ maxWidth: 800, marginInline: 'auto', width: '100%' }}>
-            <BrowserFrame url="app.boltslides.dev">
-              <div
-                className="appmock"
-                style={{ minHeight: 'clamp(280px, 42vh, 372px)' }}
-              >
-                <div
-                  className="hide-narrow"
-                  style={{
-                    borderRight: '1px solid var(--hair-2)',
-                    background: 'var(--surface)',
-                    padding: '18px 14px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: 4,
-                  }}
-                >
-                  <div
-                    className="kicker"
-                    style={{ marginBottom: 12, paddingLeft: 8 }}
-                  >
-                    Bolt Slides
-                  </div>
-                  {['Overview', 'Events', 'Funnels', 'Cohorts', 'Settings'].map(
-                    (n, i) => (
-                      <div
-                        key={n}
-                        style={{
-                          padding: '8px 12px',
-                          borderRadius: 9,
-                          fontSize: 14,
-                          fontWeight: i === 0 ? 600 : 400,
-                          color:
-                            i === 0 ? 'var(--accent-ink)' : 'var(--fg-muted)',
-                          background: i === 0 ? 'var(--accent)' : 'transparent',
-                        }}
-                      >
-                        {n}
-                      </div>
-                    )
-                  )}
-                </div>
-                <div style={{ padding: '20px 24px', textAlign: 'left' }}>
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'baseline',
-                      justifyContent: 'space-between',
-                      marginBottom: 16,
-                    }}
-                  >
-                    <h3 style={{ fontSize: 19, fontWeight: 600, margin: 0 }}>
-                      Overview
-                    </h3>
-                    <span className="foot">Last 30 days</span>
-                  </div>
-                  <div
-                    style={{
-                      display: 'grid',
-                      gridTemplateColumns:
-                        'repeat(auto-fit, minmax(min(110px, 100%), 1fr))',
-                      gap: 12,
-                      marginBottom: 16,
-                    }}
-                  >
-                    {[
-                      ['Revenue', '$1.24M', '▲ 18.2%'],
-                      ['Active users', '48,210', '▲ 9.4%'],
-                      ['Churn', '1.9%', '▼ 0.6%'],
-                    ].map(([l, v, d]) => (
-                      <div key={l} style={{ ...card, padding: 14 }}>
-                        <div className="foot" style={{ marginBottom: 5 }}>
-                          {l}
-                        </div>
-                        <div
-                          style={{
-                            fontSize: 23,
-                            fontWeight: 600,
-                            letterSpacing: '-0.02em',
-                            fontVariantNumeric: 'tabular-nums',
-                          }}
-                        >
-                          {v}
-                        </div>
-                        <div
-                          style={{
-                            fontSize: 12,
-                            fontWeight: 600,
-                            color: 'var(--primary)',
-                            marginTop: 4,
-                          }}
-                        >
-                          {d}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                  <div style={{ ...card, padding: 16 }}>
-                    <LineChart
-                      points={[12, 16, 14, 22, 26, 34, 30, 44]}
-                      height={120}
-                    />
-                  </div>
-                </div>
-              </div>
-            </BrowserFrame>
-          </div>
-        </Reveal>
-      </Slide>
-
-      {/* Charts */}
-      <Slide
-        nav="Metrics"
-        notes="Net retention at 94% is the one to call out — it means the product sells itself."
-      >
-        <Reveal>
-          <div
-            className="kicker"
-            style={{ marginBottom: 12, textAlign: 'center' }}
-          >
-            The numbers
-          </div>
-          <h2
-            className="headline"
-            style={{
-              textAlign: 'center',
-              marginInline: 'auto',
-              marginBottom: 'clamp(22px,4vh,38px)',
-            }}
-          >
-            Growth you can see.
-          </h2>
-        </Reveal>
-        <Reveal>
-          <div className="cols">
-            <div style={card}>
-              <div className="kicker" style={{ marginBottom: 14 }}>
-                Weekly active
-              </div>
-              <div style={{ height: 150 }}>
-                <BarChart
-                  data={[
-                    { label: 'W1', value: 30 },
-                    { label: 'W2', value: 44 },
-                    { label: 'W3', value: 39 },
-                    { label: 'W4', value: 61 },
-                    { label: 'W5', value: 78 },
-                    { label: 'W6', value: 96 },
-                  ]}
-                  height={150}
-                />
-              </div>
-            </div>
-            <div style={card}>
-              <div className="kicker" style={{ marginBottom: 14 }}>
-                Revenue
-              </div>
-              <LineChart
-                points={[12, 16, 14, 22, 26, 34, 30, 44]}
-                height={150}
-              />
-            </div>
-            <div
-              style={{
-                ...card,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <DonutChart value={94} label="Net retention" size={150} />
-            </div>
-          </div>
-        </Reveal>
-      </Slide>
-
-      {/* Data table */}
-      <Slide
-        nav="Unit economics"
-        notes="Walk the growth column top to bottom — APAC is the story."
-      >
-        <Reveal>
-          <div
-            className="kicker"
-            style={{ marginBottom: 12, textAlign: 'center' }}
-          >
-            Unit economics
-          </div>
-          <h2
-            className="headline"
-            style={{
-              textAlign: 'center',
-              marginInline: 'auto',
-              marginBottom: 'clamp(22px,4vh,38px)',
-            }}
-          >
-            Growth, by region.
-          </h2>
-        </Reveal>
-        <Reveal>
-          <Table
-            columns={['Region', 'ARR', 'Growth', 'NRR', 'Payback']}
-            rows={[
-              ['North America', '$2.4M', '+38%', '124%', '11 mo'],
-              ['Europe', '$1.1M', '+52%', '118%', '13 mo'],
-              ['APAC', '$0.7M', '+61%', '109%', '14 mo'],
-              ['LATAM', '$0.2M', '+44%', '104%', '16 mo'],
-            ]}
-            highlightCol={2}
-            caption="Company data, FY25 · NRR = net revenue retention"
-          />
-        </Reveal>
-      </Slide>
-
-      {/* Timeline */}
-      <Slide
-        nav="Roadmap"
-        notes="Anchor on 'Now'. The AI insights line is what gets people excited — dwell there."
-      >
-        <Reveal>
-          <div
-            className="kicker"
-            style={{ marginBottom: 12, textAlign: 'center' }}
-          >
-            Where we're going
-          </div>
-          <h2
-            className="headline"
-            style={{
-              textAlign: 'center',
-              marginInline: 'auto',
-              marginBottom: 'clamp(20px,3vh,32px)',
-            }}
-          >
-            The roadmap.
-          </h2>
-        </Reveal>
-        <div style={{ maxWidth: 560, marginInline: 'auto' }}>
-          <Timeline
-            items={[
-              {
-                time: 'Shipped',
-                title: 'Realtime core',
-                body: 'Sub-second metrics across 28 regions.',
-              },
-              {
-                time: 'Now',
-                title: 'AI insights',
-                body: 'Plain-English answers from your data.',
-              },
-              {
-                time: 'Next',
-                title: 'Enterprise',
-                body: 'SSO, audit logs, and on-prem.',
-              },
-            ]}
-          />
-        </div>
-      </Slide>
-
-      {/* Pricing */}
-      <Pricing
-        nav="Pricing"
-        notes="Anchor on Pro. Enterprise exists so Pro looks reasonable — don't oversell it."
-        kicker="Pricing"
-        title="Simple, honest plans."
-        tiers={[
-          {
-            name: 'Starter',
-            price: '$29',
-            period: '/mo',
-            blurb: 'For small teams getting live.',
-            features: [
-              '1M events / month',
-              'Realtime dashboards',
-              'Community support',
-            ],
-          },
-          {
-            name: 'Pro',
-            price: '$79',
-            period: '/mo',
-            blurb: 'Everything growing teams need.',
-            features: [
-              '10M events / month',
-              'AI insights + alerts',
-              'Self-host option',
-              'Priority support',
-            ],
-            highlight: true,
-          },
-          {
-            name: 'Enterprise',
-            price: 'Custom',
-            blurb: 'Scale, compliance, and control.',
-            features: [
-              'Unlimited events',
-              'SSO + audit logs',
-              'On-prem deploy',
-              'Dedicated CSM',
-            ],
-          },
-        ]}
-      />
-
-      {/* Spotlight principles */}
-      <Slide
-        nav="Principles"
-        notes="Hover the cards for the glow if presenting on a screen. Keep this one short."
-      >
-        <Reveal>
-          <div
-            className="kicker"
-            style={{ marginBottom: 12, textAlign: 'center' }}
-          >
-            What we believe
-          </div>
-          <h2
-            className="headline"
-            style={{
-              textAlign: 'center',
-              marginInline: 'auto',
-              marginBottom: 'clamp(22px,4vh,38px)',
-            }}
-          >
-            Three principles.
-          </h2>
-        </Reveal>
-        <Reveal>
-          <div className="cols">
+        <Reveal delay={0.12}>
+          <div className="team-row">
             {[
-              {
-                k: '01',
-                t: 'Fast by default',
-                d: 'Speed is a feature. Everything is realtime.',
-              },
-              {
-                k: '02',
-                t: 'Yours to own',
-                d: 'Your data, your infra, no lock-in.',
-              },
-              {
-                k: '03',
-                t: 'Honest pricing',
-                d: 'No per-seat tax. Scale without surprises.',
-              },
+              { name: 'Abdulrahman Adel', img: '/team/abdulrahman-adel.jpg' },
+              { name: 'Abdulrahman Wael', img: '/team/abdulrahman-wael.jpg' },
+              { name: 'Ali Abood', img: '/team/ali-abood.jpg' },
+              { name: 'Mahmoud Hafez', img: '/team/mahmoud-hafez.jpg' },
+              { name: 'Mohamed Aburaya', img: '/team/mohamed-aburaya.jpg' },
             ].map((p) => (
-              <SpotlightCard key={p.k}>
-                <div
-                  className="kicker accent-text"
-                  style={{ marginBottom: 12 }}
-                >
-                  {p.k}
+              <figure key={p.name} className="team-card mat">
+                <div className="team-photo">
+                  <img src={p.img} alt={p.name} />
                 </div>
-                <h3
-                  style={{
-                    fontSize: 'clamp(20px,2.2vw,26px)',
-                    fontWeight: 600,
-                    margin: '0 0 8px',
-                  }}
-                >
-                  {p.t}
-                </h3>
-                <p
-                  style={{
-                    color: 'var(--fg-muted)',
-                    fontSize: 15,
-                    margin: 0,
-                    lineHeight: 1.5,
-                  }}
-                >
-                  {p.d}
-                </p>
-              </SpotlightCard>
+                <figcaption className="team-name">{p.name}</figcaption>
+              </figure>
             ))}
           </div>
         </Reveal>
       </Slide>
 
-      {/* Accordion — FAQ */}
+      {/* 02 — Agenda */}
+      <Agenda
+        nav="Agenda"
+        notes="Keep this under thirty seconds. The arc is theory → apparatus → data → error budget."
+        kicker="Agenda"
+        title="From shear stress to a measured viscosity."
+        items={[
+          { title: 'What viscosity is — and why it matters', hint: 'Theory' },
+          { title: 'Terminal velocity and the force balance', hint: 'Theory' },
+          { title: 'Stokes’ law and its validity limits', hint: 'Theory' },
+          { title: 'The dual-cylinder apparatus', hint: 'Method' },
+          {
+            title: 'Data extraction, error control, and key takeaways',
+            hint: 'Analysis',
+          },
+        ]}
+      />
+
+      {/* 03 — What is viscosity */}
+      <Split
+        nav="Viscosity"
+        notes="Point at the profile: velocity is zero at the wall and maximum at the plate, so du/dy is constant. That linear gradient is the definition of Newtonian behaviour."
+        kicker="Core concept"
+        title={
+          <>
+            A fluid’s <span className="accent-text">internal friction.</span>
+          </>
+        }
+        body={
+          <>
+            <p style={{ margin: '0 0 2px' }}>
+              Viscosity is a fluid’s resistance to flow and shear deformation —
+              momentum exchanged between adjacent layers moving at different
+              speeds.
+            </p>
+            <div className="def-grid">
+              <div className="def">
+                <span className="def-k">Dynamic viscosity · μ</span>
+                <p>
+                  Relates shear stress to the velocity gradient, τ = μ (du/dy).
+                  It is the “thickness” you feel.
+                </p>
+              </div>
+              <div className="def">
+                <span className="def-k">Kinematic viscosity · ν = μ / ρ</span>
+                <p>
+                  Normalises by density and governs how quickly momentum
+                  diffuses under gravity.
+                </p>
+              </div>
+            </div>
+          </>
+        }
+        media={
+          <div className="fig-panel">
+            <div className="fig-card">
+              <VelocityGradient />
+              <div className="fig-caption">
+                Laminar shear between a fixed plate and a moving plate. The
+                linear profile means du/dy is constant across the gap.
+              </div>
+            </div>
+          </div>
+        }
+      />
+
+      {/* 04 — Why it matters */}
+      <Bento
+        nav="Why measure"
+        notes="Don't read all four. Land on pipeline economics and temperature sensitivity — both are what the lab measurement is actually protecting."
+        kicker="Why it matters"
+        title="Viscosity is a design parameter."
+        tiles={[
+          {
+            k: 'Pipeline flow',
+            title: 'Pressure drop & pumping',
+            body: 'Predicts head loss, pump power, and the cost of moving fluid through a line.',
+            c: 7,
+            variant: 'glow',
+          },
+          {
+            k: 'Lubrication',
+            title: 'Film thickness & wear',
+            body: 'Keeps bearings on a protective oil film instead of metal-on-metal contact.',
+            c: 5,
+          },
+          {
+            k: 'Quality control',
+            title: 'Batch consistency',
+            body: 'Verifies oils, polymers, paints, and coatings against specification.',
+            c: 5,
+          },
+          {
+            k: 'Thermal sensitivity',
+            title: 'Temperature is a lever',
+            body: 'Small temperature shifts change viscosity sharply — and can change the flow regime.',
+            c: 7,
+          },
+        ]}
+      />
+
+      {/* 05 — Terminal velocity */}
+      <Split
+        nav="Terminal velocity"
+        notes="Click through the three stages one at a time. The key correction to the room: terminal velocity means zero acceleration, not zero motion."
+        kicker="Transient → steady state"
+        title={
+          <>
+            It stops accelerating —{' '}
+            <span className="accent-text">not moving.</span>
+          </>
+        }
+        body={
+          <div className="stage-list">
+            <div className="stage-item">
+              <span className="stage-n">01</span>
+              <div>
+                <h3>Release</h3>
+                <p>
+                  At t = 0 and v = 0, gravity dominates and the sphere
+                  accelerates hardest.
+                </p>
+              </div>
+            </div>
+            <Build at={1}>
+              <div className="stage-item">
+                <span className="stage-n">02</span>
+                <div>
+                  <h3>Viscous deceleration</h3>
+                  <p>
+                    As v rises, upward drag grows in proportion (F
+                    <sub>d</sub> ∝ v), so net acceleration falls.
+                  </p>
+                </div>
+              </div>
+            </Build>
+            <Build at={2}>
+              <div className="stage-item">
+                <span className="stage-n">03</span>
+                <div>
+                  <h3>Terminal velocity</h3>
+                  <p>
+                    Drag plus buoyancy equals weight, ΣF = 0, and the ball
+                    falls at a constant vₜ.
+                  </p>
+                </div>
+              </div>
+            </Build>
+          </div>
+        }
+        media={
+          <div className="fig-panel">
+            <div className="fig-card">
+              <VelocityTimeChart />
+              <div className="fig-caption">
+                Velocity climbs steeply, then flattens onto the dashed
+                terminal-velocity plateau. Timing must start after the knee.
+              </div>
+            </div>
+          </div>
+        }
+      />
+
+      {/* 06 — Force balance */}
+      <Split
+        flip
+        nav="Force balance"
+        notes="Walk the three arrows. Emphasise that two upward forces share the load — ignoring buoyancy in a dense fluid biases μ upward."
+        kicker="Free-body diagram"
+        title={
+          <>
+            Three forces, <span className="accent-text">one equilibrium.</span>
+          </>
+        }
+        body={
+          <>
+            <div className="force-list">
+              <div className="force-row">
+                <span className="force-k">Weight</span>
+                <span className="force-eq">
+                  W = ρ<sub>s</sub> V<sub>s</sub> g
+                </span>
+                <span className="force-dir">↓ down</span>
+              </div>
+              <div className="force-row">
+                <span className="force-k">Buoyancy</span>
+                <span className="force-eq">
+                  F<sub>b</sub> = ρ<sub>f</sub> V<sub>s</sub> g
+                </span>
+                <span className="force-dir">↑ up</span>
+              </div>
+              <div className="force-row">
+                <span className="force-k">Stokes drag</span>
+                <span className="force-eq">
+                  F<sub>d</sub> = 6πμ r v
+                </span>
+                <span className="force-dir">↑ up</span>
+              </div>
+            </div>
+            <p className="force-note">
+              At terminal velocity the upward forces cancel the weight:
+              F<sub>d</sub> + F<sub>b</sub> = W. That equality is what turns a
+              stopwatch measurement into a viscosity.
+            </p>
+            <span className="eq-chip">ΣF = 0 → constant vₜ</span>
+          </>
+        }
+        media={
+          <div className="fig-panel">
+            <div className="fig-card">
+              <FreeBodyDiagram />
+              <div className="fig-caption">
+                Upward drag and buoyancy grow until they balance the sphere’s
+                weight. Net force goes to zero; speed stays at vₜ.
+              </div>
+            </div>
+          </div>
+        }
+      />
+
+      {/* 07 — Stokes' law */}
       <Slide
-        nav="FAQ"
-        notes="Only open the questions they actually ask. Skip the rest to keep momentum."
+        center
+        nav="Stokes' law"
+        notes="Read the equation once, then reveal the three conditions. The lab only measures viscosity if all three hold — otherwise you are measuring the apparatus."
       >
         <Reveal>
-          <div
-            className="kicker"
-            style={{ marginBottom: 12, textAlign: 'center' }}
+          <div className="kicker" style={{ marginBottom: 12 }}>
+            Governing relation
+          </div>
+          <h2
+            className="headline"
+            style={{ marginInline: 'auto', marginBottom: 'clamp(8px,1.4vh,14px)' }}
           >
-            Common questions
+            Solve the force balance for{' '}
+            <span className="accent-text">viscosity.</span>
+          </h2>
+          <p
+            className="lead"
+            style={{
+              marginInline: 'auto',
+              maxWidth: '62ch',
+              fontSize: 'clamp(15px,1.7vw,20px)',
+            }}
+          >
+            Substitute the sphere’s volume and solve for μ. Radius and density
+            contrast set the driving force; terminal velocity sets the response.
+          </p>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <div className="eq-card mat">
+            <StokesEquation />
+            <div className="eq-note">
+              d = 2r · SI units throughout · ρ<sub>s</sub> &gt; ρ<sub>f</sub>{' '}
+              for a falling sphere
+            </div>
+          </div>
+        </Reveal>
+        <div className="validity">
+          <div className="vcard">
+            <span className="vcard-n">01 · CREEPING FLOW</span>
+            <h3>Low Reynolds number</h3>
+            <p>
+              <span className="formula-inline">
+                Re = ρ<sub>f</sub> vₜ d / μ ≪ 1
+              </span>
+              . Inertia is negligible; the flow closes around the sphere.
+            </p>
+          </div>
+          <Build at={1}>
+            <div className="vcard">
+              <span className="vcard-n">02 · UNBOUNDED MEDIUM</span>
+              <h3>Wall effects negligible</h3>
+              <p>
+                The tube diameter is much larger than the sphere, so the walls
+                do not restrict fluid backflow.
+              </p>
+            </div>
+          </Build>
+          <Build at={2}>
+            <div className="vcard">
+              <span className="vcard-n">03 · IDEAL GEOMETRY</span>
+              <h3>Smooth, homogeneous system</h3>
+              <p>
+                A rigid sphere falls through a Newtonian fluid at constant
+                temperature, without spin or surface contamination.
+              </p>
+            </div>
+          </Build>
+        </div>
+      </Slide>
+
+      {/* 08 — Section divider */}
+      <Section
+        nav="Apparatus"
+        notes="Breathe. We leave the theory and pick up the hardware."
+        n={2}
+        kicker="Part two"
+        title={
+          <>
+            Apparatus{' '}
+            <span className="accent-text" style={{ whiteSpace: 'nowrap' }}>
+              & method.
+            </span>
+          </>
+        }
+      />
+
+      {/* 09 — 3D apparatus */}
+      <Split
+        nav="The viscometer"
+        notes="Orbit the model while you talk. Point out the two matched columns: the second one is what makes repeat trials practical in a single lab session."
+        kicker="Dual-cylinder viscometer"
+        title={
+          <>
+            Two columns,{' '}
+            <span className="accent-text">repeatable trials.</span>
+          </>
+        }
+        body={
+          <>
+            <p style={{ margin: '0 0 2px' }}>
+              A vertical frame holds two graduated cylinders side by side. The
+              second column lets you repeat a run without resetting the first —
+              or compare two fluids at once.
+            </p>
+            <div className="part-list">
+              <div className="part">
+                <span className="part-dot" />
+                <div>
+                  <p className="part-k">Structural frame</p>
+                  <p>
+                    Rigid side supports and a top shelf keep both cylinders
+                    vertical and square to the bench.
+                  </p>
+                </div>
+              </div>
+              <div className="part">
+                <span className="part-dot" />
+                <div>
+                  <p className="part-k">Graduated columns</p>
+                  <p>
+                    Matched tubes with etched scales define the fall distance
+                    Δy for each trial.
+                  </p>
+                </div>
+              </div>
+              <div className="part">
+                <span className="part-dot" />
+                <div>
+                  <p className="part-k">Central release</p>
+                  <p>
+                    Drop the sphere on the cylinder axis, below the surface and
+                    above the first timing mark.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </>
+        }
+        media={
+          <ModelViewer
+            src="/two_cylinder_rack_stand.glb"
+            alt="Two-cylinder rack stand holding a pair of graduated cylinders"
+          />
+        }
+      />
+
+      {/* 10 — Procedure */}
+      <Steps
+        nav="Procedure"
+        notes="Walk left to right, but slow down on step two: where you put the upper mark determines whether the ball is actually at terminal velocity when timing starts."
+        kicker="How to run it"
+        title="Five moves, one measurement."
+        items={[
+          {
+            title: 'Level the frame',
+            body: 'Flat bench; both columns vertical.',
+          },
+          {
+            title: 'Mark the zone',
+            body: 'Start below surface, stop above base.',
+          },
+          {
+            title: 'Release centrally',
+            body: 'On axis — no spin, no push.',
+          },
+          {
+            title: 'Time the transit',
+            body: 'Upper mark to lower mark is Δt.',
+          },
+          {
+            title: 'Retrieve & repeat',
+            body: 'Clean out; repeat for a mean.',
+          },
+        ]}
+      />
+
+      {/* 11 — Measurement plan */}
+      <Slide
+        nav="What we record"
+        notes="Diameter is the precision-critical measurement because it enters squared. Say that out loud before moving on."
+      >
+        <Reveal>
+          <div className="kicker" style={{ marginBottom: 10, textAlign: 'center' }}>
+            Measurement plan
           </div>
           <h2
             className="headline"
             style={{
               textAlign: 'center',
               marginInline: 'auto',
-              marginBottom: 'clamp(20px,3vh,30px)',
+              marginBottom: 'clamp(8px,1.4vh,14px)',
             }}
           >
-            Frequently asked.
+            Record these six quantities.
           </h2>
+          <p className="lead table-lead" style={{ fontSize: 'clamp(14px,1.6vw,18px)' }}>
+            Everything else is derived. Diameter enters squared, so it deserves
+            the most careful measurement.
+          </p>
         </Reveal>
-        <Reveal>
-          <div style={{ maxWidth: 720, marginInline: 'auto' }}>
-            <Accordion
-              items={[
-                {
-                  title: 'How long does setup take?',
-                  body: 'Five minutes — point Bolt Slides at your warehouse and you are live.',
-                },
-                {
-                  title: 'Can we self-host?',
-                  body: 'Yes. A Docker image and Terraform module ship with every plan.',
-                },
-                {
-                  title: 'How is it priced?',
-                  body: 'Flat monthly, no per-seat tax — you scale without surprises.',
-                },
+        <Reveal delay={0.1}>
+          <div className="measure-plan">
+            <Table
+              columns={['Symbol', 'Quantity', 'Measured with', 'Unit']}
+              rows={[
+                ['d', 'Sphere diameter', 'Micrometer', 'm'],
+                [
+                  <>
+                    ρ<sub>s</sub>
+                  </>,
+                  'Sphere density',
+                  'Supplier certificate',
+                  'kg·m⁻³',
+                ],
+                [
+                  <>
+                    ρ<sub>f</sub>
+                  </>,
+                  'Fluid density',
+                  'Pycnometer / hydrometer',
+                  'kg·m⁻³',
+                ],
+                ['Δy', 'Fall distance', 'Cylinder scale', 'm'],
+                ['Δt', 'Transit time', 'Stopwatch / video frames', 's'],
+                ['T', 'Fluid temperature', 'Thermometer', '°C'],
               ]}
+              highlightRow={0}
+              caption="d enters Stokes’ law squared — a 1% diameter error becomes roughly 2% in μ."
             />
           </div>
         </Reveal>
       </Slide>
 
-      {/* Team */}
-      <Team
-        nav="Team"
-        notes="One line per person. The point is the operator pedigree, not the bios."
-        kicker="The team"
-        title="Built by operators."
-        people={[
-          { name: 'Dana Kim', role: 'CEO · ex-Stripe' },
-          { name: 'Ade Obi', role: 'CTO · ex-Datadog' },
-          { name: 'Mara Silva', role: 'Design · ex-Linear' },
-          { name: 'Jon Park', role: 'GTM · ex-Snowflake' },
-        ]}
-      />
-
-      {/* Logos */}
+      {/* 12 — Data workflow */}
       <Slide
-        center
-        nav="Customers"
-        notes="Name-drop the two logos most relevant to this audience."
+        nav="Data workflow"
+        notes="This is the bridge from raw notes to a number. Emphasise the final check: if Re is not small, the answer is not Stokes' law."
       >
         <Reveal>
-          <div className="kicker" style={{ marginBottom: 28 }}>
-            Trusted by teams everywhere
+          <div className="kicker" style={{ marginBottom: 10, textAlign: 'center' }}>
+            Data extraction
+          </div>
+          <h2 className="headline tl-head">
+            From stopwatch to viscosity.
+          </h2>
+        </Reveal>
+        <Reveal delay={0.08}>
+          <Timeline
+            items={[
+              {
+                time: 'Step 01',
+                title: 'Measure the constants',
+                body: (
+                  <>
+                    Record d, ρ<sub>s</sub>, ρ<sub>f</sub>, and the marked fall
+                    distance Δy before the first drop.
+                  </>
+                ),
+              },
+              {
+                time: 'Step 02',
+                title: 'Average the trials',
+                body: 'Collect Δt₁ … Δtₙ; drop obvious outliers and use the mean Δt̄.',
+              },
+              {
+                time: 'Step 03',
+                title: 'Compute terminal velocity',
+                body: (
+                  <>
+                    Use{' '}
+                    <span className="formula-inline">vₜ = Δy / Δt̄</span> — the
+                    mean smooths reaction-time scatter.
+                  </>
+                ),
+              },
+              {
+                time: 'Step 04',
+                title: 'Calculate μ, then verify',
+                body: (
+                  <>
+                    Substitute into Stokes’ law, then check{' '}
+                    <span className="formula-inline">
+                      Re = ρ<sub>f</sub> vₜ d / μ ≪ 1
+                    </span>
+                    . If not, the measurement sits outside the model.
+                  </>
+                ),
+              },
+            ]}
+          />
+        </Reveal>
+        <Reveal delay={0.16}>
+          <div
+            className="foot data-foot"
+            style={{ textAlign: 'center', marginTop: 'clamp(18px,2.6vh,26px)' }}
+          >
+            One row per trial · temperature logged beside every run
           </div>
         </Reveal>
-        <Marquee
-          items={[
-            'Northwind',
-            'Globex',
-            'Initech',
-            'Umbra',
-            'Hooli',
-            'Vehement',
-            'Soylent',
-          ]}
-        />
       </Slide>
 
-      {/* Quote */}
-      <Quote
-        nav="Quote"
-        notes="Read it slowly, then stay silent for a second. Let it land."
-        text="We replaced four tools with Bolt Slides and never looked back."
-        name="Dana Kim"
-        role="VP Engineering, Acme"
+      {/* 13 — Error budget */}
+      <Contrast
+        nav="Error budget"
+        notes="Pair each risk with its control, top to bottom. The wall-confinement point is the one students forget — a narrow tube makes the fluid look more viscous than it is."
+        kicker="Error budget"
+        title="Where the error hides."
+        left={{
+          label: 'Risk',
+          title: 'Four ways to bias vₜ',
+          points: [
+            'Parallax and reaction lag: marks read at an angle, stopwatch started late.',
+            'Wall confinement: a narrow tube restricts backflow and lowers vₜ.',
+            'Incomplete acceleration: timing starts before terminal speed is reached.',
+            'Temperature drift: a small ΔT shifts μ between trials.',
+          ],
+        }}
+        right={{
+          label: 'Control',
+          title: 'Four ways we protect it',
+          points: [
+            'Sight the marks at eye level and average several runs.',
+            'Keep the tube-to-sphere ratio high: small sphere, wide column.',
+            'Put the upper timing mark well below the fluid surface.',
+            'Log fluid temperature every trial and hold ambient conditions steady.',
+          ],
+        }}
       />
 
-      {/* CTA */}
+      {/* 14 — Takeaways */}
       <Slide
         center
-        nav="Close"
-        notes="Make the ask explicitly. Leave the contact details on screen while you take questions."
+        nav="Takeaways"
+        notes="One sentence per card. If you only get one across, make it the second — terminal velocity is an equilibrium, not an absence of motion."
       >
         <Reveal>
-          <h2 className="display" style={{ fontSize: 'clamp(40px,7vw,96px)' }}>
-            <span className="accent-text">Let's talk.</span>
+          <div className="kicker" style={{ marginBottom: 10 }}>
+            Summary
+          </div>
+          <h2
+            className="headline"
+            style={{
+              marginInline: 'auto',
+              marginBottom: 'clamp(22px,3.6vh,36px)',
+            }}
+          >
+            Three things to take away.
           </h2>
-          <p className="subhead" style={{ marginTop: 16 }}>
-            hello@bolt.new
+        </Reveal>
+        <Reveal delay={0.1}>
+          <div className="takeaways">
+            <div className="takeaway">
+              <span className="takeaway-n">01 · THE CONCEPT</span>
+              <h3>Viscosity is momentum transport</h3>
+              <p>
+                Dynamic μ resists shear between fluid layers; kinematic ν = μ/ρ
+                tracks how fast momentum diffuses.
+              </p>
+            </div>
+            <div className="takeaway">
+              <span className="takeaway-n">02 · THE PHYSICS</span>
+              <h3>Terminal velocity is an equilibrium</h3>
+              <p>
+                At vₜ, drag plus buoyancy equals weight. Constant speed is not
+                zero force.
+              </p>
+            </div>
+            <div className="takeaway">
+              <span className="takeaway-n">03 · THE MEASUREMENT</span>
+              <h3>Geometry and temperature rule the error</h3>
+              <p>
+                Diameter enters squared, confinement lowers vₜ, and temperature
+                shifts μ. Control all three.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+      </Slide>
+
+      {/* 15 — Close */}
+      <Slide
+        center
+        nav="Questions"
+        notes="Leave this up while you take questions, then move to the live apparatus demo. Invite them to time a run themselves."
+      >
+        <Reveal>
+          <h2 className="display" style={{ marginInline: 'auto' }}>
+            <span className="accent-text">Thank you.</span>
+          </h2>
+          <p className="subhead" style={{ marginTop: 16, marginInline: 'auto' }}>
+            Questions, a live apparatus run, and the data analysis.
           </p>
+          <div className="foot" style={{ marginTop: 22 }}>
+            Fluid Mechanics Laboratory · Stokes’ law · dual-cylinder viscometer
+          </div>
         </Reveal>
       </Slide>
     </Deck>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="flow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0e8772" stop-opacity="0"/>
+      <stop offset="0.18" stop-color="#0e8772" stop-opacity="0.42"/>
+      <stop offset="0.82" stop-color="#0c7f92" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#0c7f92" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="sphere" cx="36%" cy="30%" r="72%">
+      <stop offset="0" stop-color="#0e8772" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#0e8772" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- faint sphere the streamlines bend around -->
+  <circle cx="1220" cy="430" r="130" fill="url(#sphere)"/>
+  <circle cx="1220" cy="430" r="130" stroke="#0e8772" stroke-opacity="0.3"/>
+  <circle cx="1220" cy="430" r="176" stroke="#0e8772" stroke-opacity="0.12" stroke-dasharray="3 8"/>
+
+  <g stroke="url(#flow)" stroke-width="1.5">
+    <path d="M-80 92 C 260 40 620 150 920 96 S 1420 24 1680 84"/>
+    <path d="M-80 168 C 300 120 640 226 940 168 S 1440 100 1680 160"/>
+    <path d="M-80 244 C 300 198 620 294 930 240 C 1080 214 1140 208 1220 210" stroke-opacity="0.6"/>
+    <path d="M1680 250 C 1460 250 1420 232 1320 226 C 1150 216 1100 214 960 246 C 700 306 330 210 -80 300"/>
+    <path d="M-80 330 C 300 286 620 372 930 324 C 1060 302 1120 300 1140 302" stroke-opacity="0.7"/>
+    <path d="M1680 320 C 1480 320 1430 296 1330 288 C 1180 274 1120 286 960 330 C 690 406 330 300 -80 392"/>
+    <path d="M-80 430 C 260 390 560 462 840 436 C 980 422 1050 420 1082 424" stroke-opacity="0.55"/>
+    <path d="M1680 414 C 1500 414 1440 388 1340 380 C 1200 368 1130 382 990 424 C 720 506 360 400 -80 500"/>
+    <path d="M-80 520 C 280 480 560 552 830 528 C 980 516 1060 508 1150 520"/>
+    <path d="M1680 508 C 1500 508 1440 486 1340 478 C 1210 468 1140 484 1000 526 C 730 602 370 496 -80 590"/>
+    <path d="M-80 612 C 300 576 620 646 920 610 S 1440 548 1680 604"/>
+    <path d="M-80 700 C 300 666 640 730 940 696 S 1450 638 1680 692"/>
+    <path d="M-80 788 C 320 756 660 814 960 786 S 1460 734 1680 782"/>
+  </g>
+
+  <!-- velocity ticks riding the centreline -->
+  <g fill="#0e8772">
+    <circle cx="300" cy="437" r="2.5" opacity="0.35"/>
+    <circle cx="560" cy="442" r="2.5" opacity="0.45"/>
+    <circle cx="820" cy="436" r="2.5" opacity="0.55"/>
+    <circle cx="1390" cy="392" r="2.5" opacity="0.4"/>
+    <circle cx="1520" cy="360" r="2.5" opacity="0.3"/>
+  </g>
+</svg>
