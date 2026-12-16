@@ -325,7 +325,7 @@ export default function App() {
           <div className="eq-card mat">
             <StokesEquation />
             <div className="eq-note">
-              d = 2r · SI units throughout · ρ<sub>s</sub> &gt; ρ<sub>f</sub>{' '}
+              r = sphere radius · SI units throughout · ρ<sub>s</sub> &gt; ρ<sub>f</sub>{' '}
               for a falling sphere
             </div>
           </div>
