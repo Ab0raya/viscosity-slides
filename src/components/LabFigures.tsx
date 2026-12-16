@@ -377,7 +377,7 @@ export function StokesEquation() {
     <div className="eq-stack">
       <div
         className="eq"
-        aria-label="mu equals two g r squared times the density difference, over nine v-t"
+        aria-label="mu equals two g r squared times the density difference, over nine d over t"
       >
         <span className="eq-lhs">μ</span>
         <span className="eq-op">=</span>
@@ -385,7 +385,7 @@ export function StokesEquation() {
           <span className="eq-num">
             2gr² (ρ<sub>s</sub> − ρ<sub>f</sub>)
           </span>
-          <span className="eq-den">9vₜ</span>
+          <span className="eq-den">9(d/t)</span>
         </span>
       </div>
     </div>
