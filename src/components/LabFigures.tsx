@@ -371,27 +371,22 @@ export function FreeBodyDiagram() {
   );
 }
 
-/* 4 — The governing relation, set as a real stacked fraction. The d-form is
-   primary (d is what we measure); the r-form is shown as a supporting line. */
+/* 4 — The governing relation, set as a real stacked fraction (radius form). */
 export function StokesEquation() {
   return (
     <div className="eq-stack">
       <div
         className="eq"
-        aria-label="mu equals d squared times the density difference times g, over eighteen v-t"
+        aria-label="mu equals two g r squared times the density difference, over nine v-t"
       >
         <span className="eq-lhs">μ</span>
         <span className="eq-op">=</span>
         <span className="eq-frac">
           <span className="eq-num">
-            d² (ρ<sub>s</sub> − ρ<sub>f</sub>) g
+            2gr² (ρ<sub>s</sub> − ρ<sub>f</sub>)
           </span>
-          <span className="eq-den">18 vₜ</span>
+          <span className="eq-den">9vₜ</span>
         </span>
-      </div>
-      <div className="eq-alt">
-        equivalently, with <span className="formula-inline">r = d/2</span>:
-        μ = 2r² (ρ<sub>s</sub> − ρ<sub>f</sub>) g / 9vₜ
       </div>
     </div>
   );
